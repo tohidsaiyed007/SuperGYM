@@ -1,0 +1,548 @@
+.trainers-page {
+  width: 100%;
+}
+
+.trainers-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  gap: 15px;
+}
+
+.trainers-header h1 {
+  font-size: 26px;
+}
+
+.trainers-header p {
+  color: #777;
+  margin-top: 7px;
+  font-size: 14px;
+}
+
+.add-trainer-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #ffc400;
+  border: none;
+  padding: 13px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Statistics */
+
+.trainer-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.trainer-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: white;
+  border: 1px solid #eee;
+  border-left: 4px solid #ffc400;
+  border-radius: 11px;
+  padding: 20px;
+}
+
+.trainer-stat-card svg {
+  color: #d5a500;
+  width: 28px;
+  height: 28px;
+}
+
+.trainer-stat-card p {
+  color: #777;
+  font-size: 12px;
+}
+
+.trainer-stat-card h2 {
+  font-size: 22px;
+  margin-top: 7px;
+}
+
+/* Search */
+
+.trainer-toolbar {
+  margin-bottom: 22px;
+}
+
+.trainer-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.trainer-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 13px;
+}
+
+/* Trainer Cards */
+
+.trainer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.trainer-card {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 0.2s;
+}
+
+.trainer-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px #0000000c;
+}
+
+.trainer-card-top {
+  position: relative;
+  height: 190px;
+  background: #f5f5f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.trainer-card-top img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trainer-status {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.trainer-card-top .trainer-status {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.trainer-status.active {
+  background: #e2f6e8;
+  color: #16803b;
+}
+
+.trainer-status.inactive {
+  background: #ffe8e8;
+  color: #d32f2f;
+}
+
+.trainer-info {
+  padding: 18px;
+}
+
+.trainer-info h2 {
+  font-size: 19px;
+}
+
+.trainer-specialization {
+  color: #b28b00;
+  font-size: 12px;
+  margin: 7px 0 15px;
+  font-weight: bold;
+}
+
+.trainer-detail {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 12px 0;
+  font-size: 12px;
+  color: #666;
+}
+
+.trainer-detail svg {
+  color: #c49a00;
+  flex-shrink: 0;
+}
+
+.trainer-detail span {
+  overflow-wrap: anywhere;
+}
+
+.trainer-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.trainer-card-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.trainer-view-btn {
+  flex: 1;
+  background: #fff3ca;
+  color: #967000;
+}
+
+.trainer-edit-btn {
+  flex: 1;
+  background: #e9efff;
+  color: #3157a5;
+}
+
+.trainer-delete-btn {
+  background: #ffe8e8;
+  color: #d32f2f;
+}
+
+/* Empty */
+
+.trainer-empty {
+  text-align: center;
+  padding: 60px;
+  color: #999;
+  background: white;
+  border-radius: 12px;
+}
+
+.trainer-empty h3 {
+  color: #222;
+  margin: 12px 0 7px;
+}
+
+/* Modal */
+
+.trainer-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: #0009;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.trainer-modal {
+  position: relative;
+  width: 100%;
+  max-width: 750px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  padding: 28px;
+  border-radius: 13px;
+}
+
+.trainer-modal > h2 {
+  font-size: 22px;
+}
+
+.trainer-modal > p {
+  color: #777;
+  font-size: 13px;
+  margin: 8px 0 22px;
+}
+
+.trainer-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 50%;
+  background: #eee;
+  cursor: pointer;
+}
+
+/* Photo */
+
+.trainer-photo-upload {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.trainer-photo-preview {
+  width: 95px;
+  height: 95px;
+  border: 2px dashed #ffc400;
+  border-radius: 12px;
+  background: #f7f7f7;
+  display: grid;
+  place-items: center;
+  color: #999;
+  overflow: hidden;
+}
+
+.trainer-photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trainer-upload-btn {
+  background: #ffc400;
+  padding: 12px 16px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Form */
+
+.trainer-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.trainer-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trainer-form-group label {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.trainer-form-group input,
+.trainer-form-group select {
+  padding: 12px;
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  outline: none;
+  background: white;
+  font-size: 13px;
+}
+
+.trainer-form-group input:focus,
+.trainer-form-group select:focus {
+  border-color: #ffc400;
+}
+
+.full-trainer-width {
+  grid-column: span 2;
+}
+
+.assigned-member-select {
+  min-height: 110px;
+}
+
+.trainer-form-group small {
+  color: #888;
+  font-size: 11px;
+}
+
+/* Form Buttons */
+
+.trainer-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.trainer-cancel-btn,
+.trainer-save-btn {
+  padding: 12px 19px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.trainer-cancel-btn {
+  background: white;
+  border: 1px solid #ddd;
+}
+
+.trainer-save-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffc400;
+  border: none;
+}
+
+/* Profile */
+
+.trainer-profile-modal {
+  max-width: 650px;
+}
+
+.trainer-profile-header {
+  text-align: center;
+  padding: 10px 0 22px;
+  border-bottom: 1px solid #eee;
+}
+
+.trainer-profile-header img {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #ffc400;
+}
+
+.trainer-profile-header h2 {
+  margin-top: 12px;
+}
+
+.trainer-profile-header p {
+  font-size: 12px;
+  color: #888;
+  margin: 7px 0 12px;
+}
+
+.trainer-profile-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 25px 0;
+}
+
+.trainer-profile-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.trainer-profile-details span {
+  font-size: 12px;
+  color: #888;
+}
+
+.trainer-profile-details strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.assigned-member-list {
+  padding: 15px 0;
+  border-top: 1px solid #eee;
+}
+
+.assigned-member-list h3 {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.assigned-member-list div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 13px;
+}
+
+.assigned-member-list img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.assigned-member-list p {
+  font-size: 12px;
+  color: #888;
+}
+
+.trainer-profile-edit {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px;
+  border: none;
+  background: #ffc400;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Responsive */
+
+@media(max-width: 1100px) {
+
+  .trainer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .trainer-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media(max-width: 600px) {
+
+  .trainers-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .trainer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trainer-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-trainer-width {
+    grid-column: span 1;
+  }
+
+  .trainer-stats {
+    gap: 10px;
+  }
+
+  .trainer-stat-card {
+    padding: 13px;
+    gap: 9px;
+  }
+
+  .trainer-stat-card h2 {
+    font-size: 17px;
+  }
+
+  .trainer-modal {
+    padding: 20px;
+  }
+
+}

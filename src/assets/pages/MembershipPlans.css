@@ -1,0 +1,389 @@
+.plans-page {
+  padding: 25px;
+  color: #222;
+}
+
+.plans-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.plans-header h1 {
+  font-size: 27px;
+  margin: 0 0 6px;
+}
+
+.plans-header p {
+  color: #777;
+  margin: 0;
+}
+
+.plan-add-btn {
+  background: #f4d000;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 7px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.plans-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.plan-stat-card {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.plan-stat-icon {
+  width: 45px;
+  height: 45px;
+  background: #fff7c2;
+  color: #a58b00;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+}
+
+.plan-stat-card h3 {
+  font-size: 23px;
+  margin: 0 0 4px;
+}
+
+.plan-stat-card p {
+  color: #777;
+  margin: 0;
+  font-size: 13px;
+}
+
+.plans-toolbar {
+  margin-bottom: 20px;
+}
+
+.plans-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 400px;
+  background: white;
+  border: 1px solid #e5e5e5;
+  padding: 0 13px;
+  border-radius: 8px;
+  color: #888;
+}
+
+.plans-search input {
+  border: none;
+  outline: none;
+  width: 100%;
+  padding: 13px 0;
+  font-size: 14px;
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.membership-card {
+  background: white;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  padding: 21px;
+  transition: 0.2s;
+}
+
+.membership-card:hover {
+  border-color: #e0c000;
+  transform: translateY(-3px);
+}
+
+.membership-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.membership-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #999;
+}
+
+.plan-status {
+  font-size: 11px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.plan-status.active {
+  color: #16844a;
+  background: #e7f8ef;
+}
+
+.plan-status.inactive {
+  color: #c0392b;
+  background: #fdecea;
+}
+
+.membership-card h2 {
+  font-size: 21px;
+  margin: 18px 0 12px;
+}
+
+.plan-price {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #222;
+}
+
+.plan-price strong {
+  font-size: 29px;
+}
+
+.plan-price del {
+  color: #999;
+  font-size: 13px;
+  margin-left: 8px;
+}
+
+.plan-discount {
+  display: inline-block;
+  margin-top: 7px;
+  color: #16844a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.plan-duration {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 17px;
+  padding: 11px 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+  color: #666;
+}
+
+.plan-benefits {
+  min-height: 115px;
+  padding: 15px 0;
+}
+
+.plan-benefits h4 {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+.plan-benefits p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #666;
+  margin: 9px 0;
+}
+
+.plan-benefits p svg {
+  color: #b69b00;
+  flex-shrink: 0;
+}
+
+.plan-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid #eee;
+}
+
+.plan-actions button {
+  border: 1px solid #e5e5e5;
+  background: white;
+  padding: 9px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.plan-actions button:hover {
+  background: #fff8cc;
+}
+
+.plan-actions .delete-plan-btn {
+  color: #d33;
+  margin-left: auto;
+}
+
+.plans-empty {
+  background: white;
+  padding: 35px;
+  border-radius: 10px;
+  color: #777;
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+/* Modal */
+
+.plan-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.plan-modal {
+  background: white;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  padding: 23px;
+}
+
+.plan-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 22px;
+}
+
+.plan-modal-header h2 {
+  margin: 0 0 5px;
+  font-size: 21px;
+}
+
+.plan-modal-header p {
+  margin: 0;
+  color: #888;
+  font-size: 13px;
+}
+
+.plan-close-btn {
+  border: none;
+  background: #f3f3f3;
+  border-radius: 6px;
+  padding: 7px;
+  cursor: pointer;
+}
+
+.plan-modal form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 14px 0 7px;
+}
+
+.plan-modal form input,
+.plan-modal form textarea,
+.plan-modal form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+}
+
+.plan-modal form input:focus,
+.plan-modal form textarea:focus,
+.plan-modal form select:focus {
+  border-color: #d6bd00;
+}
+
+.plan-modal form textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+.plan-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.plan-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 23px;
+}
+
+.plan-modal-actions button {
+  border: none;
+  padding: 11px 18px;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.plan-cancel-btn {
+  background: #eee;
+}
+
+.plan-save-btn {
+  background: #f4d000;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+  .plans-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .plans-page {
+    padding: 15px;
+  }
+
+  .plans-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .plans-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .plans-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
