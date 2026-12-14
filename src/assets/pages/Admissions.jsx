@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import "./Admissions.css";
 
 import { useNavigate } from "react-router-dom";
 

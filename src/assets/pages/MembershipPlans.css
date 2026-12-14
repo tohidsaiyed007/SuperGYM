@@ -1,99 +1,186 @@
+/* =====================================
+   SUPMER GYM - MEMBERSHIP PLANS
+   PREMIUM DARK + ORANGE THEME
+===================================== */
+
 .plans-page {
-  padding: 25px;
-  color: #222;
+  min-height: 100vh;
+  padding: 28px;
+  background: #090909;
+  color: #fff;
+  animation: plansFade 0.45s ease;
 }
+
+@keyframes plansFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* HEADER */
 
 .plans-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 15px;
-  margin-bottom: 25px;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
 }
 
 .plans-header h1 {
-  font-size: 27px;
-  margin: 0 0 6px;
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+  margin-bottom: 7px;
 }
 
 .plans-header p {
-  color: #777;
-  margin: 0;
+  color: #888;
+  font-size: 14px;
 }
 
 .plan-add-btn {
-  background: #f4d000;
-  border: none;
-  padding: 12px 18px;
-  border-radius: 7px;
-  font-weight: 600;
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 9px;
+  background: #ffad59;
+  color: #111;
+  font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
+  transition: 0.3s;
 }
+
+.plan-add-btn:hover {
+  background: #ffd0a0;
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(255, 173, 89, 0.15);
+}
+
+/* STATISTICS */
 
 .plans-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: 17px;
   margin-bottom: 25px;
 }
 
 .plan-stat-card {
-  background: white;
-  border: 1px solid #eee;
-  border-radius: 10px;
-  padding: 20px;
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 16px;
+  padding: 21px;
+  background: #171717;
+  border: 1px solid #292929;
+  border-radius: 13px;
+  transition: 0.3s;
+  animation: plansRise 0.5s ease both;
+}
+
+.plan-stat-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.plan-stat-card:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+@keyframes plansRise {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.plan-stat-card:hover {
+  transform: translateY(-5px);
+  border-color: #ffad59;
 }
 
 .plan-stat-icon {
-  width: 45px;
-  height: 45px;
-  background: #fff7c2;
-  color: #a58b00;
-  display: grid;
-  place-items: center;
-  border-radius: 9px;
+  width: 47px;
+  height: 47px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255, 173, 89, 0.12);
+  color: #ffad59;
+  border-radius: 12px;
+}
+
+.plan-stat-icon svg {
+  width: 23px;
+  height: 23px;
 }
 
 .plan-stat-card h3 {
-  font-size: 23px;
-  margin: 0 0 4px;
+  font-size: 26px;
+  color: #fff;
+  font-weight: 750;
+  margin-bottom: 5px;
 }
 
 .plan-stat-card p {
-  color: #777;
-  margin: 0;
-  font-size: 13px;
-}
-
-.plans-toolbar {
-  margin-bottom: 20px;
-}
-
-.plans-search {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  max-width: 400px;
-  background: white;
-  border: 1px solid #e5e5e5;
-  padding: 0 13px;
-  border-radius: 8px;
+  font-size: 12px;
   color: #888;
 }
 
+/* SEARCH */
+
+.plans-toolbar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 23px;
+}
+
+.plans-search {
+  width: 420px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 15px;
+  background: #171717;
+  border: 1px solid #303030;
+  border-radius: 9px;
+  color: #ffad59;
+  transition: 0.3s;
+}
+
+.plans-search:focus-within {
+  border-color: #ffad59;
+  box-shadow: 0 0 0 3px rgba(255, 173, 89, 0.07);
+}
+
 .plans-search input {
+  width: 100%;
+  background: transparent;
   border: none;
   outline: none;
-  width: 100%;
-  padding: 13px 0;
-  font-size: 14px;
+  color: #fff;
+  font-size: 13px;
 }
+
+.plans-search input::placeholder {
+  color: #777;
+}
+
+/* MEMBERSHIP GRID */
 
 .plans-grid {
   display: grid;
@@ -101,272 +188,474 @@
   gap: 20px;
 }
 
+/* MEMBERSHIP CARD */
+
 .membership-card {
-  background: white;
-  border: 1px solid #e8e8e8;
-  border-radius: 12px;
-  padding: 21px;
-  transition: 0.2s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 23px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #1b1b1b, #121212);
+  border: 1px solid #303030;
+  border-radius: 15px;
+  transition: 0.3s ease;
+  animation: plansRise 0.5s ease both;
+}
+
+.membership-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #ffad59, transparent);
+  opacity: 0;
+  transition: 0.3s;
 }
 
 .membership-card:hover {
-  border-color: #e0c000;
-  transform: translateY(-3px);
+  transform: translateY(-6px);
+  border-color: #ffad59;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
 }
+
+.membership-card:hover::before {
+  opacity: 1;
+}
+
+/* CARD TOP */
 
 .membership-card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
 }
 
 .membership-label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  color: #999;
+  color: #ffad59;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.2px;
 }
 
 .plan-status {
-  font-size: 11px;
-  padding: 5px 9px;
+  padding: 6px 11px;
   border-radius: 20px;
-  font-weight: 600;
+  font-size: 10px;
+  font-weight: 700;
 }
 
 .plan-status.active {
-  color: #16844a;
-  background: #e7f8ef;
+  color: #63d69b;
+  background: rgba(46, 204, 113, 0.12);
 }
 
 .plan-status.inactive {
-  color: #c0392b;
-  background: #fdecea;
+  color: #ff7777;
+  background: rgba(255, 77, 77, 0.12);
 }
 
-.membership-card h2 {
+/* PLAN TITLE */
+
+.membership-card > h2 {
+  color: #fff;
   font-size: 21px;
-  margin: 18px 0 12px;
+  font-weight: 700;
+  margin-bottom: 17px;
 }
+
+/* PRICE */
 
 .plan-price {
   display: flex;
   align-items: center;
-  gap: 3px;
-  color: #222;
+  gap: 5px;
+  color: #ffad59;
+  margin-bottom: 8px;
 }
 
 .plan-price strong {
-  font-size: 29px;
+  font-size: 31px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
 }
 
 .plan-price del {
-  color: #999;
-  font-size: 13px;
   margin-left: 8px;
+  color: #777;
+  font-size: 13px;
 }
 
 .plan-discount {
-  display: inline-block;
-  margin-top: 7px;
-  color: #16844a;
-  font-size: 12px;
-  font-weight: 600;
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 5px 9px;
+  margin-bottom: 15px;
+  background: rgba(46, 204, 113, 0.12);
+  color: #63d69b;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
 }
+
+/* DURATION */
 
 .plan-duration {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 17px;
-  padding: 11px 0;
-  border-top: 1px solid #eee;
-  border-bottom: 1px solid #eee;
-  font-size: 13px;
-  color: #666;
+  gap: 9px;
+  padding: 12px 0;
+  margin: 10px 0 17px;
+  border-top: 1px solid #303030;
+  border-bottom: 1px solid #303030;
+  color: #bbb;
+  font-size: 12px;
 }
 
+.plan-duration svg {
+  color: #ffad59;
+}
+
+/* BENEFITS */
+
 .plan-benefits {
-  min-height: 115px;
-  padding: 15px 0;
+  flex: 1;
+  min-height: 110px;
 }
 
 .plan-benefits h4 {
-  margin: 0 0 12px;
-  font-size: 14px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 13px;
 }
 
 .plan-benefits p {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: #666;
-  margin: 9px 0;
+  gap: 9px;
+  margin-bottom: 10px;
+  color: #aaa;
+  font-size: 12px;
 }
 
 .plan-benefits p svg {
-  color: #b69b00;
+  color: #63d69b;
   flex-shrink: 0;
 }
 
+/* PLAN ACTIONS */
+
 .plan-actions {
   display: flex;
-  gap: 8px;
-  padding-top: 14px;
-  border-top: 1px solid #eee;
+  align-items: center;
+  gap: 9px;
+  padding-top: 18px;
+  margin-top: 15px;
+  border-top: 1px solid #303030;
 }
 
 .plan-actions button {
-  border: 1px solid #e5e5e5;
-  background: white;
-  padding: 9px 11px;
-  border-radius: 6px;
-  font-size: 12px;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 7px;
+  min-height: 35px;
+  padding: 8px 12px;
+  border: 1px solid #383838;
+  border-radius: 7px;
+  background: #242424;
+  color: #ddd;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.25s;
 }
 
-.plan-actions button:hover {
-  background: #fff8cc;
+.plan-actions button:first-child:hover {
+  background: #ffad59;
+  color: #111;
+  border-color: #ffad59;
+}
+
+.plan-actions button:nth-child(2) {
+  flex: 1;
+}
+
+.plan-actions button:nth-child(2):hover {
+  background: #333;
+  border-color: #ffad59;
+  color: #ffad59;
 }
 
 .plan-actions .delete-plan-btn {
-  color: #d33;
-  margin-left: auto;
+  width: 36px;
+  padding: 8px;
+  color: #ff7777;
+  background: rgba(255, 77, 77, 0.1);
+  border-color: rgba(255, 77, 77, 0.2);
 }
+
+.plan-actions .delete-plan-btn:hover {
+  background: #e74c3c;
+  border-color: #e74c3c;
+  color: #fff;
+}
+
+/* EMPTY STATE */
 
 .plans-empty {
-  background: white;
-  padding: 35px;
-  border-radius: 10px;
-  color: #777;
-  text-align: center;
   grid-column: 1 / -1;
+  padding: 45px 20px;
+  text-align: center;
+  background: #171717;
+  border: 1px dashed #383838;
+  border-radius: 12px;
+  color: #888;
+  font-size: 14px;
 }
 
-/* Modal */
+/* MODAL OVERLAY */
 
 .plan-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
-  z-index: 1000;
+  z-index: 2000;
   display: flex;
-  justify-content: center;
   align-items: center;
-  padding: 15px;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(7px);
+  animation: planModalFade 0.25s ease;
 }
 
+@keyframes planModalFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* MODAL */
+
 .plan-modal {
-  background: white;
   width: 100%;
-  max-width: 520px;
+  max-width: 490px;
   max-height: 90vh;
   overflow-y: auto;
-  border-radius: 12px;
-  padding: 23px;
+  padding: 25px;
+  background: #191919;
+  border: 1px solid #383838;
+  border-radius: 15px;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.5);
+  animation: planModalSlide 0.3s ease;
+}
+
+@keyframes planModalSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .plan-modal-header {
   display: flex;
-  justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 22px;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 24px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #303030;
 }
 
 .plan-modal-header h2 {
-  margin: 0 0 5px;
-  font-size: 21px;
+  color: #fff;
+  font-size: 20px;
+  margin-bottom: 6px;
 }
 
 .plan-modal-header p {
-  margin: 0;
   color: #888;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .plan-close-btn {
-  border: none;
-  background: #f3f3f3;
-  border-radius: 6px;
-  padding: 7px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #292929;
+  border: 1px solid #3b3b3b;
+  border-radius: 8px;
+  color: #aaa;
   cursor: pointer;
+  transition: 0.2s;
+}
+
+.plan-close-btn:hover {
+  background: #e74c3c;
+  color: #fff;
+  border-color: #e74c3c;
+}
+
+/* MODAL FORM */
+
+.plan-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
 }
 
 .plan-modal form label {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  margin: 14px 0 7px;
+  margin-top: 9px;
+  color: #bbb;
+  font-size: 12px;
+  font-weight: 650;
 }
 
 .plan-modal form input,
 .plan-modal form textarea,
 .plan-modal form select {
   width: 100%;
-  box-sizing: border-box;
-  padding: 11px;
-  border: 1px solid #ddd;
-  border-radius: 7px;
+  padding: 12px 13px;
+  background: #242424;
+  border: 1px solid #393939;
+  border-radius: 8px;
+  color: #fff;
   outline: none;
-  font-size: 14px;
+  font-family: inherit;
+  font-size: 13px;
+  transition: 0.2s;
 }
 
 .plan-modal form input:focus,
 .plan-modal form textarea:focus,
 .plan-modal form select:focus {
-  border-color: #d6bd00;
+  border-color: #ffad59;
+  box-shadow: 0 0 0 3px rgba(255, 173, 89, 0.07);
+}
+
+.plan-modal form input::placeholder,
+.plan-modal form textarea::placeholder {
+  color: #777;
+}
+
+.plan-modal form select {
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.plan-modal form select option {
+  background: #242424;
+  color: #fff;
 }
 
 .plan-modal form textarea {
-  min-height: 75px;
+  min-height: 85px;
   resize: vertical;
 }
 
 .plan-form-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 13px;
 }
+
+.plan-form-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* MODAL ACTIONS */
 
 .plan-modal-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 10px;
-  margin-top: 23px;
+  gap: 11px;
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid #303030;
 }
 
-.plan-modal-actions button {
-  border: none;
-  padding: 11px 18px;
-  border-radius: 7px;
-  font-weight: 600;
+.plan-cancel-btn,
+.plan-save-btn {
+  min-width: 115px;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
   cursor: pointer;
+  transition: 0.25s;
 }
 
 .plan-cancel-btn {
-  background: #eee;
+  background: #292929;
+  color: #ccc;
+  border: 1px solid #3b3b3b;
+}
+
+.plan-cancel-btn:hover {
+  background: #393939;
 }
 
 .plan-save-btn {
-  background: #f4d000;
+  background: #ffad59;
+  color: #111;
+  border: 1px solid #ffad59;
 }
 
-/* Responsive */
+.plan-save-btn:hover {
+  background: #ffd0a0;
+  transform: translateY(-2px);
+}
 
-@media (max-width: 1000px) {
+/* MODAL SCROLLBAR */
+
+.plan-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.plan-modal::-webkit-scrollbar-track {
+  background: #191919;
+}
+
+.plan-modal::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 10px;
+}
+
+.plan-modal::-webkit-scrollbar-thumb:hover {
+  background: #ffad59;
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 1100px) {
   .plans-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+/* RESPONSIVE MOBILE */
+
 @media (max-width: 650px) {
   .plans-page {
-    padding: 15px;
+    padding: 18px 13px;
   }
 
   .plans-header {
@@ -374,16 +663,63 @@
     flex-direction: column;
   }
 
+  .plans-header h1 {
+    font-size: 23px;
+  }
+
+  .plan-add-btn {
+    width: 100%;
+  }
+
   .plans-stats {
     grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .plan-stat-card {
+    padding: 16px;
   }
 
   .plans-grid {
     grid-template-columns: 1fr;
   }
 
+  .membership-card {
+    padding: 20px;
+  }
+
+  .plan-modal {
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 400px) {
   .plan-form-row {
     grid-template-columns: 1fr;
-    gap: 0;
+  }
+
+  .plan-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .plan-cancel-btn,
+  .plan-save-btn {
+    width: 100%;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .plans-page,
+  .plan-stat-card,
+  .membership-card {
+    animation: none;
+  }
+
+  .plans-page *,
+  .plans-page *::before,
+  .plans-page *::after {
+    transition: none !important;
   }
 }
